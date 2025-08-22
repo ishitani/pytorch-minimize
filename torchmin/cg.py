@@ -49,7 +49,10 @@ def _minimize_cg(fun, x0, max_iter=None, gtol=1e-5, normp=float('inf'),
         max_iter = x0.numel() * 200
 
     # Construct scalar objective function
-    sf = ScalarFunction(fun, x_shape=x0.shape)
+    if isinstance(fun, ScalarFunction):
+        sf = fun
+    else:
+        sf = ScalarFunction(fun, x_shape=x0.shape)
     closure = sf.closure
     dir_evaluate = sf.dir_evaluate
 
